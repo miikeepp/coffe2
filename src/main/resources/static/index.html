@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café Urbano - Smart Coffee Shop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f5f1e8;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #8b6f47 0%, #a0826d 100%);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .section {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .section h2 {
+            color: #8b6f47;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #e8dcc8;
+            padding-bottom: 0.5rem;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .menu-item {
+            border: 1px solid #e8dcc8;
+            border-radius: 6px;
+            padding: 1rem;
+            background: #fafbf9;
+            transition: all 0.3s ease;
+        }
+
+        .menu-item:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        .menu-item-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-item-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .badge-drink {
+            background-color: #d4e6f1;
+            color: #154360;
+        }
+
+        .badge-food {
+            background-color: #f4d4c5;
+            color: #6b4423;
+        }
+
+        .menu-item-price {
+            font-size: 1.25rem;
+            color: #8b6f47;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .quantity-input {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .quantity-input input {
+            width: 50px;
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .btn {
+            padding: 0.75rem 1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: #8b6f47;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #6b5436;
+        }
+
+        .btn-secondary {
+            background-color: #e8dcc8;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background-color: #dcc9b8;
+        }
+
+        .btn-danger {
+            background-color: #d9534f;
+            color: white;
+            font-size: 0.8rem;
+            padding: 0.5rem 0.75rem;
+        }
+
+        .btn-danger:hover {
+            background-color: #c9302c;
+        }
+
+        .btn-success {
+            background-color: #5cb85c;
+            color: white;
+            font-size: 0.8rem;
+            padding: 0.5rem 0.75rem;
+        }
+
+        .btn-success:hover {
+            background-color: #4cae4c;
+        }
+
+        .btn-warning {
+            background-color: #f0ad4e;
+            color: white;
+            font-size: 0.8rem;
+            padding: 0.5rem 0.75rem;
+        }
+
+        .btn-warning:hover {
+            background-color: #ec971f;
+        }
+
+        .cart {
+            background: #f9f6f0;
+            border: 2px solid #e8dcc8;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cart h3 {
+            color: #8b6f47;
+            margin-bottom: 1rem;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            background: white;
+            margin-bottom: 0.5rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .cart-item-remove {
+            background: none;
+            border: none;
+            color: #d9534f;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .cart-empty {
+            text-align: center;
+            color: #999;
+            padding: 1rem;
+        }
+
+        .cart-total {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid #e8dcc8;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #8b6f47;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .checkout-form {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-end;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            flex: 1;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .orders-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .orders-table thead {
+            background-color: #f5f1e8;
+        }
+
+        .orders-table th,
+        .orders-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e8dcc8;
+        }
+
+        .orders-table tr:hover {
+            background-color: #fafbf9;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background-color: #fcf8e3;
+            color: #8a6d3b;
+        }
+
+        .status-preparing {
+            background-color: #d9edf7;
+            color: #31708f;
+        }
+
+        .status-ready {
+            background-color: #dff0d8;
+            color: #3c763d;
+        }
+
+        .status-cancelled {
+            background-color: #f2dede;
+            color: #a94442;
+        }
+
+        .actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .loading {
+            text-align: center;
+            color: #999;
+            padding: 1rem;
+        }
+
+        footer {
+            background-color: #2c2416;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 3rem;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .checkout-form {
+                flex-direction: column;
+            }
+
+            .orders-table {
+                font-size: 0.8rem;
+            }
+
+            .orders-table th,
+            .orders-table td {
+                padding: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>☕ Café Urbano</h1>
+        <p>Smart Coffee Shop - Order Management System</p>
+    </header>
+
+    <div class="container">
+        <!-- Menu Section -->
+        <div class="section">
+            <h2>📋 Menu</h2>
+            <div class="menu-grid" id="menuGrid">
+                <div class="loading">Loading menu...</div>
+            </div>
+        </div>
+
+        <!-- Cart & Checkout Section -->
+        <div class="section">
+            <h2>🛒 Shopping Cart</h2>
+            <div class="cart">
+                <h3>Your Order</h3>
+                <div id="cartItems">
+                    <div class="cart-empty">Your cart is empty</div>
+                </div>
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cartTotal">$0.00</span>
+                </div>
+            </div>
+
+            <div class="checkout-form">
+                <div class="form-group">
+                    <label for="customerName">Your Name</label>
+                    <input type="text" id="customerName" placeholder="Enter your name">
+                </div>
+                <button class="btn btn-primary" onclick="submitOrder()" style="height: 45px;">
+                    Submit Order
+                </button>
+            </div>
+        </div>
+
+        <!-- Orders Section -->
+        <div class="section">
+            <h2>📦 All Orders</h2>
+            <table class="orders-table">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Items</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="ordersTableBody">
+                    <tr>
+                        <td colspan="6" class="loading">Loading orders...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Café Urbano. Built with Spring Boot & Java 17.</p>
+    </footer>
+
+    <script>
+        // Cart state
+        let cart = [];
+
+        // API base URL
+        const API_URL = 'http://localhost:8080/api';
+
+        // Load menu on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            loadMenu();
+            loadOrders();
+            // Refresh orders every 2 seconds
+            setInterval(loadOrders, 2000);
+        });
+
+        // Fetch and display menu
+        async function loadMenu() {
+            try {
+                const response = await fetch(`${API_URL}/menu`);
+                const products = await response.json();
+                renderMenu(products);
+            } catch (error) {
+                console.error('Error loading menu:', error);
+                document.getElementById('menuGrid').innerHTML =
+                    '<div class="loading">Error loading menu</div>';
+            }
+        }
+
+        // Render menu items
+        function renderMenu(products) {
+            const menuGrid = document.getElementById('menuGrid');
+            menuGrid.innerHTML = products.map(product => `
+                <div class="menu-item">
+                    <div class="menu-item-name">${product.name}</div>
+                    <span class="menu-item-badge ${product.type === 'DRINK' ? 'badge-drink' : 'badge-food'}">
+                        ${product.type}
+                    </span>
+                    <div class="menu-item-price">$${product.price.toFixed(2)}</div>
+                    <div class="quantity-input">
+                        <label>Qty:</label>
+                        <input type="number" min="1" value="1" id="qty-${product.id}">
+                    </div>
+                    <button class="btn btn-primary" onclick="addToCart(${product.id}, '${product.name}', ${product.price})">
+                        Add to Cart
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // Add item to cart
+        function addToCart(productId, productName, price) {
+            const qtyInput = document.getElementById(`qty-${productId}`);
+            const quantity = parseInt(qtyInput.value) || 1;
+
+            const existingItem = cart.find(item => item.productId === productId);
+            if (existingItem) {
+                existingItem.quantity += quantity;
+            } else {
+                cart.push({ productId, productName, price, quantity });
+            }
+
+            updateCartDisplay();
+        }
+
+        // Remove item from cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.productId !== productId);
+            updateCartDisplay();
+        }
+
+        // Update cart display
+        function updateCartDisplay() {
+            const cartItemsDiv = document.getElementById('cartItems');
+            const cartTotalDiv = document.getElementById('cartTotal');
+
+            if (cart.length === 0) {
+                cartItemsDiv.innerHTML = '<div class="cart-empty">Your cart is empty</div>';
+                cartTotalDiv.textContent = '$0.00';
+                return;
+            }
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            cartItemsDiv.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <span>${item.productName} × ${item.quantity}</span>
+                    <span>
+                        $${(item.price * item.quantity).toFixed(2)}
+                        <button class="cart-item-remove" onclick="removeFromCart(${item.productId})">✕</button>
+                    </span>
+                </div>
+            `).join('');
+
+            cartTotalDiv.textContent = `$${total.toFixed(2)}`;
+        }
+
+        // Submit order
+        async function submitOrder() {
+            const customerName = document.getElementById('customerName').value.trim();
+
+            if (!customerName) {
+                alert('Please enter your name');
+                return;
+            }
+
+            if (cart.length === 0) {
+                alert('Your cart is empty');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/orders`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        customerName,
+                        items: cart.map(item => ({
+                            productId: item.productId,
+                            quantity: item.quantity
+                        }))
+                    })
+                });
+
+                if (response.ok) {
+                    alert('Order submitted successfully!');
+                    cart = [];
+                    document.getElementById('customerName').value = '';
+                    updateCartDisplay();
+                    loadOrders();
+                } else {
+                    alert('Error submitting order');
+                }
+            } catch (error) {
+                console.error('Error submitting order:', error);
+                alert('Error submitting order');
+            }
+        }
+
+        // Fetch and display orders
+        async function loadOrders() {
+            try {
+                const response = await fetch(`${API_URL}/orders`);
+                const orders = await response.json();
+                renderOrders(orders);
+            } catch (error) {
+                console.error('Error loading orders:', error);
+            }
+        }
+
+        // Render orders table
+        function renderOrders(orders) {
+            const tbody = document.getElementById('ordersTableBody');
+
+            if (orders.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="loading">No orders yet</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = orders.map(order => `
+                <tr>
+                    <td>#${order.id}</td>
+                    <td>${order.customerName}</td>
+                    <td>${order.items.map(item => `${item.productName} (${item.quantity})`).join(', ')}</td>
+                    <td>$${order.total.toFixed(2)}</td>
+                    <td>
+                        <span class="status-badge status-${order.status.toLowerCase()}">
+                            ${order.status}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="actions">
+                            ${order.status !== 'READY' && order.status !== 'CANCELLED' ? `
+                                <button class="btn btn-warning" onclick="updateOrderStatus(${order.id}, 'PREPARING')">Preparing</button>
+                            ` : ''}
+                            ${order.status !== 'CANCELLED' && order.status !== 'READY' ? `
+                                <button class="btn btn-success" onclick="updateOrderStatus(${order.id}, 'READY')">Ready</button>
+                            ` : ''}
+                            ${order.status !== 'CANCELLED' ? `
+                                <button class="btn btn-danger" onclick="updateOrderStatus(${order.id}, 'CANCELLED')">Cancel</button>
+                            ` : ''}
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Update order status
+        async function updateOrderStatus(orderId, status) {
+            try {
+                const response = await fetch(`${API_URL}/orders/${orderId}/status?value=${status}`, {
+                    method: 'PATCH'
+                });
+
+                if (response.ok) {
+                    loadOrders();
+                } else {
+                    alert('Error updating order status');
+                }
+            } catch (error) {
+                console.error('Error updating order status:', error);
+            }
+        }
+    </script>
+</body>
+</html>
